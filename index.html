@@ -4,79 +4,343 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RIYAD FASTPAY EXPRESS</title>
+  <title>Admin - RIYAD FASTPAY EXPRESS</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: Arial, Helvetica, sans-serif;
-      background: #f4f6f8;
-      color: #1f2937;
-      line-height: 1.6;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .topbar {
+      background: #1e293b;
+      padding: 16px 20px;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 18px;
+      color: #38bdf8;
+    }
+    .badge {
+      background: #0284c7;
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-weight: bold;
     }
     .container {
-      max-width: 720px;
-      margin: 32px auto;
-      background: #ffffff;
-      padding: 28px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
       border-radius: 12px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+      padding: 18px;
+      margin-bottom: 16px;
     }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 28px;
-      color: #111827;
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: #e2e8f0;
     }
-    .subtitle {
-      margin: 0 0 20px;
-      color: #4b5563;
-      font-size: 15px;
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
     }
-    h2 {
-      margin-top: 24px;
-      margin-bottom: 8px;
-      font-size: 18px;
-      color: #111827;
+    .stat-box {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
     }
-    ul {
-      padding-left: 20px;
-      margin: 8px 0 16px;
+    .stat-num {
+      font-size: 22px;
+      font-weight: bold;
+      color: #38bdf8;
     }
-    .wa-btn {
+    .stat-label {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+      margin-top: 10px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 14px;
+    }
+    .btn {
       display: inline-block;
-      margin-top: 12px;
-      padding: 12px 18px;
-      background: #16a34a;
-      color: #ffffff;
-      text-decoration: none;
+      padding: 11px 16px;
+      border: none;
       border-radius: 8px;
       font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 14px;
+      text-decoration: none;
+      text-align: center;
+    }
+    .btn-primary { background: #0284c7; color: #fff; width: 100%; }
+    .btn-wa { background: #16a34a; color: #fff; padding: 8px 12px; font-size: 12px; margin-top: 8px; }
+    .btn-del { background: #dc2626; color: #fff; padding: 8px 12px; font-size: 12px; margin-top: 8px; }
+    .order-item {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .order-id { font-weight: bold; color: #38bdf8; font-size: 14px; }
+    .status-pill {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+    .st-wait { background: #854d0e; color: #fef08a; }
+    .st-pick { background: #1e40af; color: #bfdbfe; }
+    .st-done { background: #166534; color: #bbf7d0; }
+    .order-meta { font-size: 13px; color: #cbd5e1; line-height: 1.5; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+    .actions select { width: auto; padding: 7px 10px; font-size: 12px; margin-top: 8px; }
+    .hidden { display: none; }
+    .role-note {
+      font-size: 12px;
+      color: #94a3b8;
+      background: #0f172a;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px dashed #334155;
     }
   </style>
 </head>
 <body>
-  <div class="container">
+  <div class="topbar">
     <h1>RIYAD FASTPAY EXPRESS</h1>
-    <p class="subtitle">Layanan pengiriman paket, penjemputan, dan drop-off multi-kurir terpercaya.</p>
-
-    <h2>Tentang Layanan</h2>
-    <p>
-      RIYAD FASTPAY EXPRESS membantu pengiriman barang reguler, kargo, serta drop-off paket
-      ke berbagai ekspedisi dan marketplace secara praktis dan cepat.
-    </p>
-
-    <h2>Layanan Utama</h2>
-    <ul>
-      <li>Pengiriman dalam kota dan antar kota</li>
-      <li>Layanan pickup / penjemputan paket</li>
-      <li>Drop-off paket ekspedisi dan marketplace</li>
-      <li>Informasi tarif dan bantuan pengiriman</li>
-    </ul>
-
-    <h2>Hubungi Kami</h2>
-    <p>Butuh bantuan pengiriman atau jadwal pickup? Hubungi admin via WhatsApp:</p>
-    <a class="wa-btn" href="https://wa.me/62881026425269" target="_blank" rel="noopener">
-      Chat WhatsApp (0881026425269)
-    </a>
+    <span class="badge">PANEL ADMIN WEB</span>
   </div>
+
+  <div class="container">
+    <!-- LOGIN ADMIN -->
+    <div id="loginBox" class="card">
+      <h2>Masuk Dashboard Admin</h2>
+      <p style="font-size:13px; color:#94a3b8; margin-top:0;">
+        Khusus Admin Operasional. Pelanggan melalui aplikasi Play Store, Kurir melalui aplikasi APK.
+      </p>
+      <label for="pinInput">PIN Admin (Default: 1234)</label>
+      <input type="password" id="pinInput" placeholder="Masukkan PIN Admin" />
+      <button class="btn btn-primary" onclick="loginAdmin()">Masuk ke Panel Admin</button>
+    </div>
+
+    <!-- DASHBOARD UTAMA -->
+    <div id="adminPanel" class="hidden">
+      <div class="stats">
+        <div class="stat-box">
+          <div class="stat-num" id="countTotal">0</div>
+          <div class="stat-label">Total Order</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="countProses">0</div>
+          <div class="stat-label">Menunggu / Pickup</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num" id="countSelesai">0</div>
+          <div class="stat-label">Terkirim</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Input Order Masuk (Pickup / Drop-off)</h2>
+        <label>Nama Pelanggan / Pengirim</label>
+        <input type="text" id="namaPelanggan" placeholder="Contoh: Budi Santoso" />
+
+        <label>No. WhatsApp Pelanggan</label>
+        <input type="tel" id="waPelanggan" placeholder="Contoh: 08123456789" />
+
+        <label>Jenis Layanan</label>
+        <select id="jenisLayanan">
+          <option value="Free Pickup Kurir">Free Pickup Kurir</option>
+          <option value="Drop-off Marketplace (Shopee/TikTok/Tokopedia)">Drop-off Marketplace (Shopee/TikTok/Tokopedia)</option>
+          <option value="Reguler Dalam Kota">Reguler Dalam Kota</option>
+          <option value="Kargo / Antar Kota">Kargo / Antar Kota</option>
+        </select>
+
+        <label>Ekspedisi Tujuan</label>
+        <select id="ekspedisi">
+          <option value="J&T Express">J&T Express</option>
+          <option value="J&T Cargo">J&T Cargo</option>
+          <option value="JNE">JNE</option>
+          <option value="SPX Express">SPX Express</option>
+          <option value="Ninja Express">Ninja Express</option>
+          <option value="Lion Parcel">Lion Parcel</option>
+          <option value="SAPX Express">SAPX Express</option>
+          <option value="ID Express">ID Express</option>
+        </select>
+
+        <label>Alamat Penjemputan / Tujuan & Catatan Paket</label>
+        <textarea id="alamatCatatan" rows="2" placeholder="Alamat lengkap, berat estimasi, atau keterangan paket"></textarea>
+
+        <button class="btn btn-primary" onclick="tambahOrder()">Simpan Order ke Daftar Admin</button>
+      </div>
+
+      <div class="card">
+        <h2>Daftar Antrean & Tugas Kurir</h2>
+        <div id="orderList"></div>
+      </div>
+
+      <div class="role-note">
+        Ekosistem Sistem: <strong>Pelanggan</strong> (Aplikasi Play Store) • <strong>Admin</strong> (Website Vercel ini) • <strong>Kurir</strong> (Aplikasi APK).
+        Kontak Pusat Operasional: <strong>0881026425269</strong>.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PIN_ADMIN = "1234";
+    let orders = JSON.parse(localStorage.getItem("rfe_admin_orders") || "[]");
+
+    function loginAdmin() {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (pin === PIN_ADMIN) {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("adminPanel").classList.remove("hidden");
+        renderOrders();
+      } else {
+        alert("PIN Admin salah. Gunakan 1234 untuk masuk.");
+      }
+    }
+
+    function simpanStorage() {
+      localStorage.setItem("rfe_admin_orders", JSON.stringify(orders));
+    }
+
+    function tambahOrder() {
+      const nama = document.getElementById("namaPelanggan").value.trim();
+      const wa = document.getElementById("waPelanggan").value.trim();
+      const layanan = document.getElementById("jenisLayanan").value;
+      const ekspedisi = document.getElementById("ekspedisi").value;
+      const alamat = document.getElementById("alamatCatatan").value.trim();
+
+      if (!nama || !alamat) {
+        alert("Nama pelanggan dan alamat/catatan wajib diisi.");
+        return;
+      }
+
+      const baru = {
+        id: "RFE-" + Math.floor(1000 + Math.random() * 9000),
+        nama,
+        wa: wa || "-",
+        layanan,
+        ekspedisi,
+        alamat,
+        status: "Menunggu Kurir",
+        waktu: new Date().toLocaleString("id-ID")
+      };
+
+      orders.unshift(baru);
+      simpanStorage();
+      renderOrders();
+
+      document.getElementById("namaPelanggan").value = "";
+      document.getElementById("waPelanggan").value = "";
+      document.getElementById("alamatCatatan").value = "";
+    }
+
+    function ubahStatus(index, statusBaru) {
+      orders[index].status = statusBaru;
+      simpanStorage();
+      renderOrders();
+    }
+
+    function hapusOrder(index) {
+      if (confirm("Hapus data order ini?")) {
+        orders.splice(index, 1);
+        simpanStorage();
+        renderOrders();
+      }
+    }
+
+    function kirimWaKurir(o) {
+      const pesan =
+        `*TUGAS KURIR - RIYAD FASTPAY EXPRESS*\n` +
+        `No Order: ${o.id}\n` +
+        `Pelanggan: ${o.nama} (${o.wa})\n` +
+        `Layanan: ${o.layanan}\n` +
+        `Ekspedisi: ${o.ekspedisi}\n` +
+        `Alamat/Catatan: ${o.alamat}\n` +
+        `Status: ${o.status}`;
+      window.open("https://wa.me/62881026425269?text=" + encodeURIComponent(pesan), "_blank");
+    }
+
+    function renderOrders() {
+      const list = document.getElementById("orderList");
+      document.getElementById("countTotal").textContent = orders.length;
+      document.getElementById("countProses").textContent = orders.filter(x => x.status !== "Terkirim").length;
+      document.getElementById("countSelesai").textContent = orders.filter(x => x.status === "Terkirim").length;
+
+      if (orders.length === 0) {
+        list.innerHTML = '<p style="color:#94a3b8; font-size:13px;">Belum ada order tercatat. Tambahkan order baru di form atas.</p>';
+        return;
+      }
+
+      list.innerHTML = orders.map((o, i) => {
+        let cls = "st-wait";
+        if (o.status === "Dijemput Kurir") cls = "st-pick";
+        if (o.status === "Terkirim") cls = "st-done";
+
+        return `
+          <div class="order-item">
+            <div class="order-head">
+              <span class="order-id">${o.id} • ${o.ekspedisi}</span>
+              <span class="status-pill ${cls}">${o.status}</span>
+            </div>
+            <div class="order-meta">
+              <strong>${o.nama}</strong> (${o.wa})<br/>
+              Layanan: ${o.layanan}<br/>
+              Alamat/Catatan: ${o.alamat}<br/>
+              <small style="color:#64748b;">Waktu: ${o.waktu}</small>
+            </div>
+            <div class="actions">
+              <select onchange="ubahStatus(${i}, this.value)">
+                <option value="Menunggu Kurir" ${o.status === "Menunggu Kurir" ? "selected" : ""}>Menunggu Kurir</option>
+                <option value="Dijemput Kurir" ${o.status === "Dijemput Kurir" ? "selected" : ""}>Dijemput Kurir</option>
+                <option value="Terkirim" ${o.status === "Terkirim" ? "selected" : ""}>Terkirim</option>
+              </select>
+              <button class="btn btn-wa" onclick='kirimWaKurir(${JSON.stringify(o)})'>Kirim ke WA Kurir</button>
+              <button class="btn btn-del" onclick="hapusOrder(${i})">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+  </script>
 </body>
 </html>
